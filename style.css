@@ -1,0 +1,201 @@
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(15px);
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      animation: fadeIn 0.6s ease;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      color: #d6336c;
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    h4 {
+      font-weight: 400;
+      color: #444;
+      margin-bottom: 1.5rem;
+    }
+
+    p {
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 1.8rem;
+    }
+
+    button {
+      background: linear-gradient(135deg, #ff4d6d, #ff758f);
+      border: none;
+      color: white;
+      padding: 0.75rem 1.8rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(255, 77, 109, 0.35);
+      margin: 0.3rem;
+    }
+
+    button:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 28px rgba(255, 77, 109, 0.5);
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* GAME */
+    .game-board {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 1rem;
+    }
+
+    .card-tile {
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 14px;
+      height: 70px;
+      font-size: 1.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    .card-tile:hover {
+      transform: scale(1.05);
+    }
+
+    .card-tile.flipped {
+      background: white;
+    }
+
+    .card-tile.matched {
+      background: #ffb3c6;
+      cursor: default;
+    }
+
+    /* REASONS */
+    .reasons {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-top: 1.2rem;
+    }
+
+    .reason-item {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 0.8rem 1rem;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      color: #444;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      animation: slideUp 0.4s ease forwards;
+    }
+
+    /* FINAL MESSAGE */
+    .final-message {
+      font-size: 1rem;
+      color: #444;
+      line-height: 1.6;
+      margin-top: 1rem;
+      text-align: justify;
+      text-indent: 2em;
+    }
+
+    .final-message span {
+      display: inline;
+      opacity: 0;
+      animation: flashLyrics 2s;
+      animation-timing-function: ease-in-out;
+      animation-fill-mode: forwards;
+    }
+
+    .final-message span:nth-child(1) {
+      animation-delay: 0s;
+    }
+
+    .final-message span:nth-child(2) {
+      animation-delay: 0.5s;
+    }
+
+    .final-message span:nth-child(3) {
+      animation-delay: 1s;
+    }
+
+    .final-message span:nth-child(4) {
+      animation-delay: 1.5s;
+    }
+
+    .final-message span:nth-child(5) {
+      animation-delay: 2s;
+    }
+
+    .final-message span:nth-child(6) {
+      animation-delay: 2.5s;
+    }
+
+    @keyframes flashLyrics {
+      0% { opacity: 0; transform: scale(1); }
+      20% { opacity: 1; transform: scale(1.1); color: #d6336c; }
+      40% { opacity: 1; transform: scale(1); color: #444; }
+      100% { opacity: 1; color: #444; }
+    }
+
+    footer {
+      margin-top: 1.2rem;
+      font-size: 0.8rem;
+      color: #fff;
+      opacity: 0.85;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    a {
+      text-decoration: none;
+      color: white;
+    }
